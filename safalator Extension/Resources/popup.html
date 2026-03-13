@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, sans-serif; width: 260px; font-size: 13px; background: #fff; padding: 16px; }
+    .title { color: #5B5BD6; font-weight: 600; margin-bottom: 10px; }
+    label { font-size: 12px; color: #555; }
+    select { width: 100%; padding: 6px; margin-top: 6px; border-radius: 6px; border: 1px solid #ddd; font-size: 13px; }
+    button { width: 100%; margin-top: 10px; padding: 8px; background: #5B5BD6; color: white;
+             border: none; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    button:hover { background: #4a4abf; }
+  </style>
+</head>
+<body>
+  <div class="title">Safalator</div>
+  <label>Target Language
+    <select id="lang">
+      <option value="ar">🇸🇦 Arabic</option>
+      <option value="zh">🇨🇳 Chinese</option>
+      <option value="nl">🇳🇱 Dutch</option>
+      <option value="en">🇺🇸 English</option>
+      <option value="fr">🇫🇷 French</option>
+      <option value="de">🇩🇪 German</option>
+      <option value="el">🇬🇷 Greek</option>
+      <option value="hi">🇮🇳 Hindi</option>
+      <option value="id">🇮🇩 Indonesian</option>
+      <option value="it">🇮🇹 Italian</option>
+      <option value="ja">🇯🇵 Japanese</option>
+      <option value="ko">🇰🇷 Korean</option>
+      <option value="pl">🇵🇱 Polish</option>
+      <option value="pt">🇵🇹 Portuguese</option>
+      <option value="ro">🇷🇴 Romanian</option>
+      <option value="ru">🇷🇺 Russian</option>
+      <option value="es">🇪🇸 Spanish</option>
+      <option value="sv">🇸🇪 Swedish</option>
+      <option value="th">🇹🇭 Thai</option>
+      <option value="tr">🇹🇷 Turkish</option>
+      <option value="uk">🇺🇦 Ukrainian</option>
+      <option value="vi">🇻🇳 Vietnamese</option>
+    </select>
+  </label>
+  <button id="save">Save</button>
+  <script src="popup.js"></script>
+</body>
+</html>

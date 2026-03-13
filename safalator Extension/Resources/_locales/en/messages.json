@@ -1,0 +1,10 @@
+{
+    "extension_name": {
+        "message": "Safalator",
+        "description": "The display name for the extension."
+    },
+    "extension_description": {
+        "message": "Instantly translate selected text on any webpage.",
+        "description": "Description of what the extension does."
+    }
+}
