@@ -20,11 +20,10 @@ function removeExistingPopup() {
 }
 
 function makeDraggable(popup) {
-  const handle = popup.querySelector("#st-drag-handle");
   let isDragging = false, startX, startY, originLeft, originTop;
 
-  handle.addEventListener("mousedown", (e) => {
-    if (e.target.id === "st-close-btn") return;
+  popup.addEventListener("mousedown", (e) => {
+    if (e.target.id === "st-close-btn" || e.target.id === "st-copy-btn") return;
     isDragging = true;
 
     const rect = popup.getBoundingClientRect();
@@ -92,6 +91,7 @@ function showPopup(original, translated, sourceLang, targetLang, anchorRect) {
     font-family: -apple-system, sans-serif;
     font-size: 14px;
     user-select: none;
+    cursor: move;
   `;
 
   popup.innerHTML = `
@@ -170,9 +170,12 @@ async function translateAndShow(text, anchorRect) {
   }
 }
 
-document.addEventListener("mouseup", (e) => {
+document.addEventListener("mouseup", async (e) => {
   if (e.target.closest("#st-selection-menu")) return;
   removeSelectionMenu();
+
+  const { enabled } = await browser.storage.local.get("enabled");
+  if (enabled === false) return;
 
   const selection = window.getSelection();
   const text = selection?.toString().trim();
@@ -185,7 +188,7 @@ document.addEventListener("mouseup", (e) => {
   menu.id = "st-selection-menu";
   menu.style.cssText = `
     position: fixed;
-    top: ${rect.top - 40}px;
+    top: ${rect.bottom + 8}px;
     left: ${rect.left + rect.width / 2}px;
     transform: translateX(-50%);
     z-index: 999998;
@@ -218,6 +221,7 @@ document.addEventListener("mouseup", (e) => {
   document.getElementById("st-sel-translate").addEventListener("click", (e) => {
     e.stopPropagation();
     removeSelectionMenu();
+    window.getSelection().removeAllRanges();
     translateAndShow(text, frozenRect);
   });
 });
